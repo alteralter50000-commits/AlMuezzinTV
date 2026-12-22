@@ -1,4 +1,6 @@
 
+
+
 name: Build AlMuezzinTV APK
 
 on:
@@ -33,4 +35,3 @@ jobs:
         with:
           name: AlMuezzinTV-APK
           path: app/build/outputs/apk/debug/*.apk
-
