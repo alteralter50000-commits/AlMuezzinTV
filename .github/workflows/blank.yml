@@ -1,21 +1,20 @@
 
-
-
 name: Build AlMuezzinTV APK
 
 on:
   workflow_dispatch:
   push:
+    paths:
+      - '*.zip'
+      - '.github/workflows/blank.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
@@ -24,13 +23,15 @@ jobs:
         run: |
           mkdir project
           unzip -q *.zip -d project
-          cp -a project/. .
+          ROOT=$(find project -name gradlew -printf '%h\n' | head -1)
+          test -n "$ROOT"
+          cp -a "$ROOT"/. .
           chmod +x gradlew
 
       - name: Build APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Save APK
         uses: actions/upload-artifact@v4
         with:
           name: AlMuezzinTV-APK
